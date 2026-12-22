@@ -54,7 +54,7 @@
             margin: 0 auto;
             padding: 0 40px;
             display: grid;
-            grid-template-columns: 2.5fr 1fr;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
             gap: 6rem;
             align-items: center;
         }
@@ -64,7 +64,6 @@
             background: #000;
             overflow: hidden;
             box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-            min-width: 800px;
             width: 100%;
             line-height: 0;
             font-size: 0;
@@ -80,7 +79,7 @@
         .video-placeholder {
             width: 100%;
             height: 400px;
-            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            background: linear-gradient(135deg, #005EB8 0%, #003D82 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -108,7 +107,7 @@
         }
 
         .hero-text h1 {
-            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-size: clamp(2.25rem, 3.5vw, 3.5rem);
             font-weight: 700;
             color: #2E2E2E;
             margin-bottom: 2rem;
@@ -144,7 +143,7 @@
             content: "✓";
             position: absolute;
             left: 0;
-            color: #059669;
+            color: #005EB8;
             font-weight: bold;
             font-size: 1.2rem;
         }
@@ -185,7 +184,7 @@
 
         .feature-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
             gap: 3rem;
             margin: 3rem 0;
         }
@@ -200,9 +199,9 @@
         }
 
         .feature-card:hover {
-            border-color: #059669;
+            border-color: #005EB8;
             transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(5, 150, 105, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 94, 184, 0.1);
         }
 
         .feature-card h3 {
@@ -237,7 +236,7 @@
             content: "•";
             position: absolute;
             left: 0;
-            color: #059669;
+            color: #005EB8;
             font-weight: bold;
         }
 
@@ -351,13 +350,13 @@
         <section class="hero-split">
             <div class="hero-content">
                 <div class="video-container">
-                <video width="100%" controls preload="none" playsinline style="aspect-ratio: 16/9;" aria-label="Outlook and SystmOne calendar integration overview">
+                <video width="100%" poster="lib/Calendar Integration Poster.jpg" controls preload="none" playsinline style="aspect-ratio: 16/9;" aria-label="Outlook and SystmOne calendar integration overview">
                         <source src="lib/Calendar Integration Short Video.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
                 </div>
                 <div class="hero-text">
-                    <h1>Outlook/SystmOne Calendar Integration</h1>
+                    <h1>Outlook/<wbr>SystmOne Calendar Integration</h1>
                     <p>Seamlessly synchronize your SystmOne appointments with Outlook calendars, ensuring your team has a unified view of patient schedules and eliminating scheduling conflicts.</p>
                     <ul class="key-points">
                         <li>Real-time bidirectional synchronization</li>
@@ -469,7 +468,7 @@
                 <p>Watch our comprehensive demonstration showing how to set up, configure, and use the Outlook/SystmOne calendar integration in your daily workflow.</p>
                 
                 <div class="demo-video">
-                    <video width="100%" controls preload="none" playsinline style="aspect-ratio: 16/9;" aria-label="Outlook and SystmOne calendar integration demonstration">
+                    <video width="100%" poster="lib/Calendar Integration Poster.jpg" controls preload="none" playsinline style="aspect-ratio: 16/9;" aria-label="Outlook and SystmOne calendar integration demonstration">
                         <source src="lib/Calendar Integration Short Video.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>

@@ -20,6 +20,7 @@
     <meta name="twitter:image" content="https://www.compitel.co.uk/og-compitel.png">
     <link rel="icon" type="image/png" href="lib/Compitel Logo C (White Background).png">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="product-pages.css">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -41,394 +42,6 @@
         }
     }
     </script>
-    <style>
-        /* Apple-style vertical scroll layout */
-        .apple-section {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .apple-hero {
-            background: #F5F5F5;
-            color: #2E2E2E;
-            text-align: center;
-            padding: 4rem 20px;
-        }
-
-        .apple-hero h1 {
-            font-size: clamp(2.5rem, 7vw, 5rem);
-            font-weight: 700;
-            margin-bottom: 2rem;
-            letter-spacing: -0.02em;
-            line-height: 0.85;
-        }
-
-        .apple-hero .subtitle {
-            font-size: 1.3rem;
-            font-weight: 400;
-            opacity: 0.8;
-            max-width: 800px;
-            margin: 0 auto 3rem auto;
-            line-height: 1.4;
-            color: #2E2E2E;
-        }
-
-        .quick-nav {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .quick-nav-btn {
-            background: #005EB8;
-            color: white;
-            text-decoration: none;
-            padding: 1rem 2rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0, 94, 184, 0.3);
-        }
-
-        .quick-nav-btn:hover {
-            background: #003D82;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 94, 184, 0.4);
-        }
-
-        .automation-btn {
-            background: #2E2E2E;
-            box-shadow: 0 4px 15px rgba(46, 46, 46, 0.3);
-        }
-
-        .automation-btn:hover {
-            background: #1A1A1A;
-            box-shadow: 0 8px 25px rgba(46, 46, 46, 0.4);
-        }
-
-        .governance-btn {
-            background: #7C8A99;
-            box-shadow: 0 4px 15px rgba(124, 138, 153, 0.3);
-        }
-
-        .governance-btn:hover {
-            background: #5A6573;
-            box-shadow: 0 8px 25px rgba(124, 138, 153, 0.4);
-        }
-
-        .feature-section {
-            background: white;
-            padding: 8rem 0;
-        }
-
-        .feature-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 40px;
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 6rem;
-            align-items: center;
-            min-height: 80vh;
-        }
-
-        .feature-text {
-            z-index: 2;
-        }
-
-        .feature-text h2 {
-            font-size: 3rem;
-            font-weight: 600;
-            color: #2E2E2E;
-            margin-bottom: 2rem;
-            line-height: 1.1;
-            letter-spacing: -0.02em;
-        }
-
-        .feature-text p {
-            font-size: 1.2rem;
-            color: #2E2E2E;
-            opacity: 0.8;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-        }
-
-        .feature-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        .feature-list li {
-            padding: 0.8rem 0;
-            font-size: 1.1rem;
-            color: #2E2E2E;
-            opacity: 0.9;
-            position: relative;
-            padding-left: 2rem;
-            border-bottom: 1px solid rgba(46, 46, 46, 0.1);
-        }
-
-        .feature-list li:before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: #005EB8;
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-
-        .automation-section .feature-list li:before {
-            color: #2E2E2E;
-        }
-
-        .feature-list li:last-child {
-            border-bottom: none;
-        }
-
-        .feature-media {
-            position: relative;
-            z-index: 1;
-        }
-
-        .feature-media img,
-        .feature-media video {
-            width: 100%;
-            max-width: 800px;
-            height: auto;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .feature-media img {
-            cursor: pointer;
-        }
-
-        .feature-media:hover img,
-        .feature-media:hover video {
-            transform: scale(1.05);
-            box-shadow: 0 30px 80px rgba(0,0,0,0.25);
-        }
-
-        .media-placeholder {
-            width: 100%;
-            max-width: 800px;
-            height: 450px;
-            background: #f8f9fa;
-            border: 2px dashed #e9ecef;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            color: #6c757d;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-        }
-
-        .media-placeholder:hover {
-            background: #f1f3f4;
-            transform: scale(1.02);
-        }
-
-        .media-placeholder .icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            opacity: 0.5;
-        }
-
-        .large-image-section {
-            min-height: 40vh;
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            padding: 4rem 0;
-        }
-
-        .large-image-overlay {
-            background: rgba(46, 46, 46, 0.7);
-            color: white;
-            padding: 2.5rem 3rem;
-            border-radius: 20px;
-            text-align: center;
-            max-width: 600px;
-            backdrop-filter: blur(10px);
-        }
-
-        .large-image-overlay h2 {
-            font-size: 2rem;
-            font-weight: 600;
-            margin-bottom: 0.8rem;
-        }
-
-        .large-image-overlay p {
-            font-size: 1.1rem;
-            opacity: 0.9;
-            line-height: 1.5;
-        }
-
-        .reverse-layout .feature-content {
-            grid-template-columns: 1.2fr 1fr;
-        }
-
-        .reverse-layout .feature-text {
-            order: 2;
-        }
-
-        .reverse-layout .feature-media {
-            order: 1;
-        }
-
-        .benefits-section {
-            background: #F5F5F5;
-            padding: 8rem 0;
-            text-align: center;
-        }
-
-        .benefits-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 3rem;
-            max-width: 1200px;
-            margin: 4rem auto 0;
-            padding: 0 40px;
-        }
-
-        .benefit-card {
-            background: white;
-            padding: 3rem 2rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .benefit-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.12);
-        }
-
-        .benefit-card h3 {
-            font-size: 1.5rem;
-            color: #2E2E2E;
-            margin-bottom: 1rem;
-            font-weight: 600;
-        }
-
-        .benefit-card p {
-            color: #2E2E2E;
-            opacity: 0.8;
-            line-height: 1.6;
-        }
-
-        /* Image modal styles */
-        .image-modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgba(0,0,0,0.9);
-            backdrop-filter: blur(5px);
-        }
-
-        .image-modal.active {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal-content {
-            max-width: 95%;
-            max-height: 95%;
-            margin: auto;
-            display: block;
-            border-radius: 15px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 20px;
-            right: 35px;
-            color: white;
-            font-size: 40px;
-            font-weight: bold;
-            cursor: pointer;
-            background: rgba(0,0,0,0.5);
-            border-radius: 50%;
-            width: 60px;
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color 0.3s ease;
-        }
-
-        .close-modal:hover {
-            background: rgba(0,0,0,0.8);
-        }
-
-        @media (max-width: 768px) {
-            .apple-hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .quick-nav {
-                flex-direction: column;
-                align-items: center;
-                gap: 1rem;
-            }
-
-            .quick-nav-btn {
-                padding: 0.8rem 1.5rem;
-                font-size: 0.9rem;
-            }
-
-            .feature-content {
-                grid-template-columns: 1fr;
-                gap: 4rem;
-                padding: 0 20px;
-            }
-
-            .reverse-layout .feature-text,
-            .reverse-layout .feature-media {
-                order: unset;
-            }
-
-            .feature-text h2 {
-                font-size: 2rem;
-            }
-
-            .large-image-section {
-                background-attachment: scroll;
-            }
-
-            .benefits-grid {
-                grid-template-columns: 1fr;
-                padding: 0 20px;
-            }
-
-            .feature-media img,
-            .feature-media video,
-            .media-placeholder {
-                max-width: 100%;
-            }
-        }
-    </style>
 </head>
 <body>
     <header>
@@ -445,277 +58,117 @@
     </header>
 
     <main>
-        <!-- Hero Section -->
-        <section class="apple-section apple-hero">
-            <div>
-                <h1>AI & Automation</h1>
-                <p class="subtitle">Harness modern technology more effectively to maximise efficiency and increase capability for the delivery servcies.</p>
-                <div class="quick-nav">
-                    <a href="#clinical-ai" class="quick-nav-btn">Clinical AI Tools</a>
-                    <a href="#workflow-automation" class="quick-nav-btn automation-btn">Workflow Automation</a>
-                    <a href="#ai-governance" class="quick-nav-btn governance-btn">AI Safety & Governance</a>
+        <section class="product-hero">
+            <div class="container">
+                <h1>AI &amp; Automation</h1>
+                <p>Tools that cut down on admin, so your team has more time for patients.</p>
+                <div class="product-actions">
+                    <a class="product-btn" href="#clinical-ai">See the tools</a>
+                    <a class="product-btn secondary" href="#ai-governance">AI safety and governance</a>
                 </div>
             </div>
         </section>
 
-        <!-- Large Image Section 1 - Clinical AI Tools -->
-        <section id="clinical-ai" class="large-image-section" style="background-image: linear-gradient(rgba(0, 94, 184, 0.8), rgba(0, 61, 130, 0.8)), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1000 600%22><rect width=%221000%22 height=%22600%22 fill=%22%23f0f0f0%22/></svg>');">
-            <div class="large-image-overlay">
+        <section id="clinical-ai" class="product-section">
+            <div class="container">
                 <h2>Clinical AI Tools</h2>
-                <p>Advanced AI-powered tools tailored for hospice and palliative care settings. These solutions enhance clinical documentation, support decision-making, and ensure patients receive timely, appropriate care.</p>
-            </div>
-        </section>
-
-        <!-- Acuity Tool Section -->
-        <section id="acuity-tool" class="feature-section">
-            <div class="feature-content">
-                <div class="feature-text">
-                    <h2>Acuity Tool</h2>
-                    <p>An intelligent patient prioritisation system built on IPOS (Integrated Palliative care Outcome Scale) and POI (Phase of Illness) and other metrics. </p>
-                    <ul class="feature-list">
-                        <li>IPOS-based patient assessment and scoring</li>
-                        <li>POI-driven care prioritization algorithms</li>
-                        <li>Automated patient risk stratification</li>
-                        <li>Visual priority dashboards and alerts</li>
-                        <li>Ensures no patient is overlooked</li>
-                    </ul>
-                </div>
-                <div class="feature-media">
-                    <img src="lib/SharePoint Acuity List Full.png" alt="Acuity tool patient prioritisation dashboard" width="1828" height="744" loading="lazy" decoding="async">
+                <p class="product-intro">Help with notes and letters, designed for hospice and palliative care.</p>
+                <div class="product-grid">
+                    <article id="smart-speech-to-text" class="product-card">
+                        <img src="lib/Speech to Text Record of Care.jpg" alt="Dictated notes in a SystmOne template" width="1040" height="560" loading="lazy" decoding="async">
+                        <div class="product-card-text">
+                            <h3>Speech to Text</h3>
+                            <p>Speak your notes straight into the patient record, in any SystmOne template.</p>
+                            <a class="product-more" href="speech-to-text.html">See speech to text</a>
+                        </div>
+                    </article>
+                    <article id="smart-letter-writing" class="product-card">
+                        <img src="lib/Letter Writing Poster.jpg" alt="A letter drafted by the writing assistant in Word" width="1280" height="720" loading="lazy" decoding="async">
+                        <div class="product-card-text">
+                            <h3>Smart Letter Writing <span class="product-tag">Beta</span></h3>
+                            <p>Turn clinical notes into professional, compassionate letters for patients, families and healthcare providers.</p>
+                            <a class="product-more" href="smart-letter-writing.html">See smart letter writing</a>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Smart Letter Writing Section -->
-        <section id="smart-letter-writing" class="feature-section reverse-layout">
-            <div class="feature-content">
-                <div class="feature-text">
-                    <h2 style="position: relative;">Smart Letter Writing <span style="position: absolute; top: -40px; left: -70px; background: #005EB8; color: white; font-size: 0.6em; padding: 0.3em 0.8em; border-radius: 12px; font-weight: 500; transform: rotate(-12deg); box-shadow: 0 2px 6px rgba(0, 94, 184, 0.3); z-index: 1;">Beta</span></h2>
-                    <p>AI-powered letter generation that creates professional, personalized correspondence for patients, families, and healthcare providers. Designed to understand medical context and maintain the compassionate tone essential for hospice care.</p>
-                    <ul class="feature-list">
-                        <li>Context-aware AI tuned to hospice care nuances</li>
-                        <li>Professional templates for all communication types</li>
-                        <li>Automatic patient data integration from SystmOne</li>
-                        <li>Customizable tone and style preferences</li>
-                    </ul>
-                </div>
-                <div class="feature-media">
-                    <video controls preload="none" playsinline width="100%" aria-label="Smart letter writing demonstration">
-                        <source src="lib/Letter Writing Beta Mounbatten.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-            </div>
-        </section>
-
-        <!-- Smart Speech to Text Section -->
-        <section id="smart-speech-to-text" class="feature-section">
-            <div class="feature-content">
-                <div class="feature-text">
-                    <h2 style="position: relative;">Smart Speech to Text</h2>
-                    <p>AI-powered speech recognition and transcription that converts spoken words into text for documentation and communication within the hospice care environment.</p>
-                    <ul class="feature-list">
-                        <li>Speed up note taking by up to four times</li>
-                        <li>All speech data is processed within your Microsoft domain</li>
-                        <li>Empower clinicians with accessibility needs</li>
-                        <li>Works with all templates in SystmOne</li>
-                    </ul>
-                    <div style="margin-top: 2rem;">
-                        <a href="speech-to-text.html" class="quick-nav-btn" style="display: inline-block;">Learn More & See Demo</a>
-                    </div>
-                </div>
-                <div class="feature-media">
-                    <video controls preload="none" playsinline style="border-radius: 1%;" aria-label="Clinical speech-to-text demonstration">
-                        <source src="lib/Speech to Text Demo.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-            </div>
-        </section>
-
-        
-
-        <!-- Hospice fine-tuned LLM Section 
-        <section class="feature-section reverse-layout">
-            <div class="feature-content">
-                <div class="feature-text">
-                    <h2 style="position: relative;">Hospice fine-tuned LLM <span style="position: absolute; top: -40px; right: -20px; background: #005EB8; color: white; font-size: 0.6em; padding: 0.3em 0.8em; border-radius: 12px; font-weight: 500; transform: rotate(12deg); box-shadow: 0 2px 6px rgba(0, 94, 184, 0.3); z-index: 1;">Beta</span></h2>
-                    <p>A specialized large language model trained specifically on hospice and palliative care data. This AI assistant provides evidence-based insights, care recommendations, and clinical decision support tailored to end-of-life care.</p>
-                    <ul class="feature-list">
-                        <li>Trained on hospice-specific medical literature and guidelines</li>
-                        <li>Evidence-based care recommendations</li>
-                        <li>Symptom management and pain assessment support</li>
-                        <li>Family communication guidance</li>
-                        <li>Regulatory compliance assistance</li>
-                    </ul>
-                </div>
-                <div class="feature-media">
-                    <img src="lib/Hospice fine-tuned LLM.png" alt="Hospice fine-tuned language model interface" width="664" height="400" loading="lazy" decoding="async">
-                </div>
-            </div>
-        </section>
-        --->
-
-        <!-- Large Image Section 2 - Workflow Automation -->
-        <section id="workflow-automation" class="large-image-section" style="background-image: linear-gradient(rgba(46, 46, 46, 0.8), rgba(46, 46, 46, 0.6)), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1000 600%22><rect width=%221000%22 height=%22600%22 fill=%22%232E2E2E%22/></svg>');">
-            <div class="large-image-overlay">
+        <section id="workflow-automation" class="product-section alt">
+            <div class="container">
                 <h2>Workflow Automation</h2>
-                <p>Streamline your daily operations with intelligent automation that reduces administrative burden and ensures nothing is missed.</p>
-            </div>
-        </section>
-
-        <!-- Outlook/SystmOne Calendar Integration Section -->
-        <section id="calendar-integration" class="feature-section automation-section">
-            <div class="feature-content">
-                <div class="feature-text">
-                    <h2>Outlook/SystmOne Calendar Integration</h2>
-                    <p>Synchronise SystmOne appointments with Outlook calendars for a unified view of patient schedules. Automatic updates prevent double-booking and scheduling conflicts.</p>
-                    <ul class="feature-list">
-                        <li>Real-time bidirectional calendar synchronisation</li>
-                        <li>Conflict detection and resolution</li>
-                        <li>Patient visit reminders and notifications</li>
-                        <li>Team scheduling coordination</li>
-                        <li>Mobile calendar access for field staff</li>
-                    </ul>
-                    <div style="margin-top: 2rem;">
-                        <a href="calendar-integration.html" style="background: #2E2E2E; color: white; text-decoration: none; padding: 1rem 2rem; border-radius: 50px; font-weight: 600; transition: all 0.3s ease; display: inline-block;">Learn More & See Demo</a>
-                    </div>
-                </div>
-                <div class="feature-media">
-                    <video controls preload="none" playsinline width="100%" aria-label="Outlook and SystmOne calendar integration demonstration">
-                        <source src="lib/Calendar Integration Short Video.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-            </div>
-        </section>
-
-        <!-- Clinical Auditing Section -->
-        <section id="clinical-auditing" class="feature-section reverse-layout automation-section">
-            <div class="feature-content">
-                <div class="feature-text">
-                    <h2>Clinical Auditing</h2>
-                    <p>Automated clinical quality assurance system that continuously monitors patient records to identify missing data, medication discrepancies, and documentation issues. Supports regulatory compliance and comprehensive patient care.</p>
-                    <ul class="feature-list">
-                        <li>Detection of missing patient data fields</li>
-                        <li>Medication reconciliation and safety checks</li>
-                        <li>Clinical note quality assessment and scoring</li>
-                        <li>Real-time alerts for incomplete documentation</li>
-                        <li>Full audit trails and reporting</li>
-                    </ul>
-                </div>
-                <div class="feature-media">
-                    <img src="lib/SharePoint Missing Data List Cropped.png" alt="Clinical auditing missing-data dashboard" width="1208" height="361" loading="lazy" decoding="async">
-                </div>
-            </div>
-        </section>
-        
-
-        <!-- Automated SystmOne Task Reminders Section -->
-        <section id="task-reminders" class="feature-section automation-section">
-            <div class="feature-content">
-                <div class="feature-text">
-                    <h2>Automated SystmOne Task Reminders</h2>
-                    <p>Intelligent task management that automatically monitors SystmOne for overdue or approaching tasks, sending timely reminders to the right team members. Ensures critical care activities are not missed.</p>
-                    <ul class="feature-list">
-                        <li>Smart task prioritization based on urgency and patient needs</li>
-                        <li>Automated escalation for overdue critical tasks</li>
-                        <li>Customizable reminder schedules</li>
-                        <li>Team workload balancing and task redistribution</li>
-                        <li>Task completion tracking and reporting</li>
-                    </ul>
-                </div>
-                <div class="feature-media">
-                    <img src="lib/Task Reminders.png" alt="Automated SystmOne task reminder dashboard" width="883" height="443" loading="lazy" decoding="async">
+                <p class="product-intro">Let routine jobs run themselves, so nothing is missed.</p>
+                <div class="product-grid">
+                    <article id="calendar-integration" class="product-card">
+                        <img src="lib/Calendar Integration Poster.jpg" alt="SystmOne and Outlook calendars side by side" width="1280" height="720" loading="lazy" decoding="async">
+                        <div class="product-card-text">
+                            <h3>Outlook and SystmOne Calendars</h3>
+                            <p>Keep SystmOne appointments and Outlook calendars in step, including annual leave.</p>
+                            <a class="product-more" href="calendar-integration.html">See calendar integration</a>
+                        </div>
+                    </article>
+                    <article id="task-reminders" class="product-card">
+                        <img src="lib/Task Reminders.png" alt="Email listing open SystmOne tasks" width="883" height="443" loading="lazy" decoding="async">
+                        <div class="product-card-text">
+                            <h3>Automated Task Reminders</h3>
+                            <p>Watches SystmOne for overdue or approaching tasks and reminds the right people.</p>
+                            <details>
+                                <summary>What's included</summary>
+                                <ul>
+                                    <li>Smart task prioritisation based on urgency and patient needs</li>
+                                    <li>Automated escalation for overdue critical tasks</li>
+                                    <li>Customisable reminder schedules</li>
+                                    <li>Team workload balancing and task redistribution</li>
+                                    <li>Task completion tracking and reporting</li>
+                                </ul>
+                            </details>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Benefits Section -->
-        <section id="key-benefits" class="benefits-section">
+        <section id="ai-governance" class="product-section">
             <div class="container">
-                <h2 style="font-size: 3rem; margin-bottom: 2rem; color: #2E2E2E;">Key Benefits</h2>
-                <div class="benefits-grid">
-                    <div class="benefit-card">
-                        <h3>Enhanced Efficiency</h3>
-                        <p>Reduce administrative burden by up to 60% with intelligent automation that handles routine tasks and processes.</p>
-                    </div>
-                    <div class="benefit-card">
-                        <h3>Improved Patient Care</h3>
-                        <p>Free up more time for direct patient interaction while ensuring critical tasks and appointments are never missed.</p>
-                    </div>
-                    <div class="benefit-card">
-                        <h3>Clinical Decision Support</h3>
-                        <p>Access evidence-based insights and recommendations tailored specifically for hospice and palliative care scenarios.</p>
-                    </div>
-                    <div class="benefit-card">
-                        <h3>Seamless Integration</h3>
-                        <p>All solutions integrate directly with SystmOne and existing workflows, requiring minimal training or disruption.</p>
-                    </div>
-                    <div class="benefit-card">
-                        <h3>Cost Reduction</h3>
-                        <p>Significant return on investment through reduced administrative costs, improved efficiency, and better resource utilisation.</p>
-                    </div>
-                    <div class="benefit-card">
-                        <h3>Scalable Solutions</h3>
-                        <p>AI and automation tools that grow with your organisation, supporting increasing patient volumes and complexity.</p>
-                    </div>
+                <h2>AI Safety &amp; Information Governance</h2>
+                <p class="product-intro">Our AI tools are developed with strict adherence to NHS Digital standards, GDPR compliance and clinical safety protocols. We ensure:</p>
+                <ul class="product-points">
+                    <li>Secure, contained handling of patient data with end-to-end encryption</li>
+                    <li>Transparent AI decision-making aligned with ethical healthcare practices</li>
+                    <li>Full audit trails for accountability and regulatory compliance</li>
+                    <li>Role-based access controls to protect sensitive information</li>
+                    <li>Ongoing monitoring and validation of AI outputs to prevent bias or error</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-section product-contact alt">
+            <div class="container">
+                <h2>See what could be automated</h2>
+                <p class="product-lead">Tell us which jobs take up the most time and we will show you what can help.</p>
+                <div class="product-actions">
+                    <a class="product-btn" href="mailto:info@compitel.co.uk?subject=AI%20and%20Automation%20demo">Email info@compitel.co.uk</a>
+                    <a class="product-btn secondary" href="tel:+441273327235">Call 01273 327235</a>
                 </div>
             </div>
         </section>
 
-        <!-- AI Safety & Information Governance Section -->
-        <section id="ai-governance" class="benefits-section" style="background: white;">
-            <div class="container">
-                <h2 style="font-size: 3rem; margin-bottom: 2rem; color: #2E2E2E;">AI Safety & Information Governance</h2>
-                <p style="max-width: 900px; margin: 0 auto 2rem auto; font-size: 1.1rem; line-height: 1.8; color: #2E2E2E; opacity: 0.9;">
-                    At Compitel, we prioritise AI safety, data protection, and information governance in every solution we deliver. Our AI tools are developed with strict adherence to NHS Digital standards, GDPR compliance, and clinical safety protocols. We ensure:
-                </p>
-                <div style="max-width: 800px; margin: 0 auto;">
-                    <ul style="list-style: none; padding: 0; text-align: left;">
-                        <li style="padding: 1rem 0; font-size: 1.1rem; color: #2E2E2E; opacity: 0.9; position: relative; padding-left: 2.5rem; border-bottom: 1px solid rgba(46, 46, 46, 0.1);">
-                            <span style="position: absolute; left: 0; color: #005EB8; font-weight: bold; font-size: 1.2rem;">✓</span>
-                            Secure, contained handling of patient data with end-to-end encryption
-                        </li>
-                        <li style="padding: 1rem 0; font-size: 1.1rem; color: #2E2E2E; opacity: 0.9; position: relative; padding-left: 2.5rem; border-bottom: 1px solid rgba(46, 46, 46, 0.1);">
-                            <span style="position: absolute; left: 0; color: #005EB8; font-weight: bold; font-size: 1.2rem;">✓</span>
-                            Transparent AI decision-making aligned with ethical healthcare practices
-                        </li>
-                        <li style="padding: 1rem 0; font-size: 1.1rem; color: #2E2E2E; opacity: 0.9; position: relative; padding-left: 2.5rem; border-bottom: 1px solid rgba(46, 46, 46, 0.1);">
-                            <span style="position: absolute; left: 0; color: #005EB8; font-weight: bold; font-size: 1.2rem;">✓</span>
-                            Full audit trails for accountability and regulatory compliance
-                        </li>
-                        <li style="padding: 1rem 0; font-size: 1.1rem; color: #2E2E2E; opacity: 0.9; position: relative; padding-left: 2.5rem; border-bottom: 1px solid rgba(46, 46, 46, 0.1);">
-                            <span style="position: absolute; left: 0; color: #005EB8; font-weight: bold; font-size: 1.2rem;">✓</span>
-                            Role-based access controls to protect sensitive information
-                        </li>
-                        <li style="padding: 1rem 0; font-size: 1.1rem; color: #2E2E2E; opacity: 0.9; position: relative; padding-left: 2.5rem;">
-                            <span style="position: absolute; left: 0; color: #005EB8; font-weight: bold; font-size: 1.2rem;">✓</span>
-                            Ongoing monitoring and validation of AI outputs to prevent bias or error
-                        </li>
-                    </ul>
-                </div>
-                <p style="max-width: 900px; margin: 2rem auto 0 auto; font-size: 1.1rem; line-height: 1.8; color: #2E2E2E; opacity: 0.9;">
-                    Our commitment to responsible innovation means your organisation can adopt AI confidently — knowing safety, privacy, and governance are built in from the start.
-                </p>
-            </div>
-        </section>
         <section class="related-services" aria-labelledby="related-services-heading">
             <div class="container">
                 <h2 id="related-services-heading">Explore related healthcare IT services</h2>
                 <p class="related-services-intro">Combine safe automation with dependable clinical systems and reporting.</p>
                 <div class="related-services-grid">
-                    <a class="related-service-card" href="clinical-systems.html">
-                        <strong>SystmOne implementation and support</strong>
-                        <span>Improve clinical system design, adoption, integration and training.</span>
+                    <a class="related-service-card" href="acuity-tool.html">
+                        <strong>Patient acuity tool</strong>
+                        <span>See which patients need attention first.</span>
                     </a>
                     <a class="related-service-card" href="reporting-suite.html">
                         <strong>Hospice reporting and analytics</strong>
                         <span>Deliver timely caseload, audit and management information.</span>
                     </a>
-                    <a class="related-service-card" href="calendar-integration.html">
-                        <strong>SystmOne calendar integration</strong>
-                        <span>Automate appointment and annual-leave synchronisation with Outlook.</span>
+                    <a class="related-service-card" href="clinical-systems.html">
+                        <strong>SystmOne implementation and support</strong>
+                        <span>Improve clinical system design, adoption, integration and training.</span>
                     </a>
                 </div>
             </div>
@@ -734,97 +187,5 @@
             </p>
         </div>
     </footer>
-
-    <!-- Fullscreen image modal -->
-    <div class="image-modal" id="imageModal">
-        <span class="close-modal" id="closeModal">&times;</span>
-        <img class="modal-content" id="modalImg" src="" alt="Fullscreen image">
-    </div>
-
-    <script>
-        // Smooth scroll-triggered animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        // Contact dropdown functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const contactBtn = document.getElementById('contactBtn');
-            const contactDropdown = document.getElementById('contactDropdown');
-            const contactClose = document.querySelector('.contact-close');
-            
-            contactBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                contactDropdown.classList.add('active');
-            });
-            
-            contactClose.addEventListener('click', function() {
-                contactDropdown.classList.remove('active');
-            });
-            
-            // Close dropdown when clicking outside
-            document.addEventListener('click', function(e) {
-                if (!contactDropdown.contains(e.target) && !contactBtn.contains(e.target)) {
-                    contactDropdown.classList.remove('active');
-                }
-            });
-
-            // Initialize animations and image modal
-            // Add initial styles for animation
-            const animatedElements = document.querySelectorAll('.feature-text, .feature-media, .benefit-card');
-            animatedElements.forEach(el => {
-                el.style.opacity = '0';
-                el.style.transform = 'translateY(50px)';
-                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-                observer.observe(el);
-            });
-
-            // Fullscreen image modal
-            const modal = document.getElementById('imageModal');
-            const modalImg = document.getElementById('modalImg');
-            const closeModal = document.getElementById('closeModal');
-
-            document.querySelectorAll('.feature-media img').forEach(img => {
-                img.addEventListener('click', function() {
-                    modalImg.src = this.src;
-                    modal.classList.add('active');
-                });
-            });
-
-            closeModal.addEventListener('click', () => modal.classList.remove('active'));
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) modal.classList.remove('active');
-            });
-
-            // Parallax effect for large image sections
-            window.addEventListener('scroll', () => {
-                const scrolled = window.pageYOffset;
-                const parallaxElements = document.querySelectorAll('.large-image-section');
-                
-                parallaxElements.forEach(element => {
-                    const rect = element.getBoundingClientRect();
-                    const elementTop = rect.top + scrolled;
-                    const elementHeight = rect.height;
-                    const windowHeight = window.innerHeight;
-                    
-                    if (scrolled + windowHeight > elementTop && scrolled < elementTop + elementHeight) {
-                        const yPos = -(scrolled - elementTop) * 0.3;
-                        element.style.transform = `translateY(${yPos}px)`;
-                    }
-                });
-            });
-
-        });
-    </script>
 </body>
 </html>
