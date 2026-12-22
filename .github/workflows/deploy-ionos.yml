@@ -1,0 +1,54 @@
+# Uploads the site to the IONOS web space behind www.compitel.co.uk.
+#
+# Secrets   (Settings > Secrets and variables > Actions):
+#   IONOS_SFTP_HOST, IONOS_SFTP_USER, IONOS_SFTP_PASSWORD
+#   IONOS_SFTP_KNOWN_HOSTS   output of: ssh-keyscan <IONOS_SFTP_HOST>
+# Variables (same page, Variables tab):
+#   IONOS_REMOTE_DIR         folder the domain points at, e.g. / or /compitel
+#   IONOS_DEPLOY_ENABLED     set to true to upload on every push to main
+#
+# Until IONOS_DEPLOY_ENABLED is true, nothing runs on a push. A manual run from
+# the Actions tab is a dry run unless "dry_run" is unticked.
+name: Deploy to IONOS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only list what would change
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-ionos
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || vars.IONOS_DEPLOY_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the script needs history to find deleted files
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Upload
+        env:
+          SFTP_HOST: ${{ secrets.IONOS_SFTP_HOST }}
+          SFTP_USER: ${{ secrets.IONOS_SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASSWORD }}
+          SFTP_KNOWN_HOSTS: ${{ secrets.IONOS_SFTP_KNOWN_HOSTS }}
+          REMOTE_DIR: ${{ vars.IONOS_REMOTE_DIR }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: bash .github/scripts/deploy-ionos.sh
