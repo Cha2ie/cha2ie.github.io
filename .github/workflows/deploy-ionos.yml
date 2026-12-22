@@ -1,8 +1,9 @@
 # Uploads the site to the IONOS web space behind www.compitel.co.uk.
 #
 # Secrets   (Settings > Secrets and variables > Actions):
-#   IONOS_SFTP_HOST, IONOS_SFTP_USER, IONOS_SFTP_PASSWORD
-#   IONOS_SFTP_KNOWN_HOSTS   output of: ssh-keyscan <IONOS_SFTP_HOST>
+#   IONOS_FTPS_HOST, IONOS_FTPS_USER, IONOS_FTPS_PASSWORD
+#   from Menu > Hosting > FTPS in the IONOS account. IONOS Windows hosting
+#   takes FTPS, not SFTP.
 # Variables (same page, Variables tab):
 #   IONOS_REMOTE_DIR         folder the domain points at, e.g. / or /compitel
 #   IONOS_DEPLOY_ENABLED     set to true to upload on every push to main
@@ -45,10 +46,9 @@ jobs:
 
       - name: Upload
         env:
-          SFTP_HOST: ${{ secrets.IONOS_SFTP_HOST }}
-          SFTP_USER: ${{ secrets.IONOS_SFTP_USER }}
-          LFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASSWORD }}
-          SFTP_KNOWN_HOSTS: ${{ secrets.IONOS_SFTP_KNOWN_HOSTS }}
+          FTPS_HOST: ${{ secrets.IONOS_FTPS_HOST }}
+          FTPS_USER: ${{ secrets.IONOS_FTPS_USER }}
+          LFTP_PASSWORD: ${{ secrets.IONOS_FTPS_PASSWORD }}
           REMOTE_DIR: ${{ vars.IONOS_REMOTE_DIR }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
         run: bash .github/scripts/deploy-ionos.sh

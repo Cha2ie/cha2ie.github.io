@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Uploads the committed site over SFTP. Called by .github/workflows/deploy-ionos.yml.
+# Uploads the committed site over FTPS. Called by .github/workflows/deploy-ionos.yml.
 #
 # Files on the server that were never in this repository are left alone. Files
 # that were deleted from the repository are deleted from the server too.
 set -euo pipefail
 
-for name in SFTP_HOST SFTP_USER LFTP_PASSWORD SFTP_KNOWN_HOSTS REMOTE_DIR; do
+for name in FTPS_HOST FTPS_USER LFTP_PASSWORD REMOTE_DIR; do
   if [ -z "${!name:-}" ]; then
     echo "::error::$name is not set. See the notes at the top of deploy-ionos.yml."
     exit 1
@@ -14,7 +14,6 @@ done
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-printf '%s\n' "$SFTP_KNOWN_HOSTS" > "$work/known_hosts"
 
 # Repository files that are not part of the website.
 not_site=(':!.github' ':!.vscode' ':!.gitignore' ':!README.md' ':!style-guide.md' ':!*.java')
@@ -28,23 +27,32 @@ remote="${REMOTE_DIR%/}"
 dry=""
 [ "${DRY_RUN:-false}" = "true" ] && dry="--dry-run"
 
-{
+connect() {
   echo "set cmd:fail-exit yes"
   echo "set net:max-retries 3"
   echo "set net:timeout 30"
-  echo "set sftp:auto-confirm no"
-  echo "set sftp:connect-program \"ssh -a -x -p ${SFTP_PORT:-22} -o UserKnownHostsFile=$work/known_hosts -o StrictHostKeyChecking=yes\""
-  echo "open --user \"$SFTP_USER\" --env-password \"sftp://$SFTP_HOST\""
-  # Stops the run if the folder does not exist, rather than creating a wrong one.
+  # Never send the password or files unencrypted, or to a server with a bad certificate.
+  echo "set ftp:ssl-force yes"
+  echo "set ftp:ssl-protect-data yes"
+  echo "set ssl:verify-certificate yes"
+  echo "open --user \"$FTPS_USER\" --env-password \"ftp://$FTPS_HOST:${FTPS_PORT:-21}\""
+  # "cls" fails, and so stops the run, if this is not the folder that holds the site.
   echo "cd \"${remote:-/}\""
-  echo "mirror --reverse --verbose --no-perms $dry \"$work/site\" ."
+  echo "cls -1 index.html"
+}
+
+{
+  connect
+  echo "mirror --reverse --verbose --overwrite --no-perms $dry \"$work/site\" ."
 } > "$work/commands"
 
-# Paths deleted at some point in history and absent now.
+# Paths deleted at some point in history and absent now. Windows ignores case in
+# file names, so a file that was only renamed from A.png to a.png must stay.
+(cd "$work/site" && find . -type f | sed 's|^\./||' | tr '[:upper:]' '[:lower:]') > "$work/current"
 git log --no-renames --diff-filter=D --name-only --format= -z -- . "${not_site[@]}" |
   sort -zu |
   while IFS= read -r -d '' path; do
-    [ -n "$path" ] && [ ! -e "$work/site/$path" ] || continue
+    [ -n "$path" ] && ! printf '%s\n' "$path" | tr '[:upper:]' '[:lower:]' | grep -qxFf - "$work/current" || continue
     case "$path" in *[\"\\]*|*$'\n'*) echo "Skipping unusual name: $path"; continue ;; esac
     if [ -n "$dry" ]; then
       echo "Would delete if present: $path"
@@ -54,4 +62,25 @@ git log --no-renames --diff-filter=D --name-only --format= -z -- . "${not_site[@
   done
 
 lftp -f "$work/commands"
-[ -n "$dry" ] && echo "Dry run: nothing was changed." || echo "Uploaded to $SFTP_HOST."
+if [ -n "$dry" ]; then
+  echo "Dry run: nothing was changed."
+  exit 0
+fi
+
+# An FTPS upload can be cut short without an error, so compare sizes with the
+# server and send again whatever does not match.
+size_check="mirror --reverse --verbose --overwrite --no-perms --ignore-time"
+for attempt in 1 2 3 4 5; do
+  { connect; echo "$size_check --dry-run \"$work/site\" ."; } > "$work/check"
+  lftp -f "$work/check" | sed '1{/^index\.html$/d}' > "$work/mismatched"
+  if [ ! -s "$work/mismatched" ]; then
+    echo "Uploaded to IONOS. Every file on the server has the right size."
+    exit 0
+  fi
+  echo "Check $attempt found incomplete files, sending them again:"
+  grep '^Transferring' "$work/mismatched" || cat "$work/mismatched"
+  { connect; echo "$size_check \"$work/site\" ."; } > "$work/resend"
+  lftp -f "$work/resend" > /dev/null
+done
+echo "::error::Some files are still incomplete on the server after 5 attempts."
+exit 1
