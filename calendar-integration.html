@@ -3,9 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Outlook/SystmOne Calendar Integration - Compitel</title>
+    <title>SystmOne Outlook Calendar Integration | Compitel</title>
+    <meta name="description" content="Synchronise SystmOne appointments and annual leave with Outlook calendars to reduce administration and keep healthcare teams up to date.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.compitel.co.uk/calendar-integration.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Compitel">
+    <meta property="og:title" content="SystmOne Outlook Calendar Integration | Compitel">
+    <meta property="og:description" content="Keep SystmOne appointments, annual leave and Outlook calendars synchronised.">
+    <meta property="og:url" content="https://www.compitel.co.uk/calendar-integration.html">
+    <meta property="og:image" content="https://www.compitel.co.uk/og-compitel.png">
+    <meta property="og:image:alt" content="Compitel — SystmOne and Healthcare IT Solutions">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SystmOne Outlook Calendar Integration | Compitel">
+    <meta name="twitter:description" content="Keep SystmOne appointments, annual leave and Outlook calendars synchronised.">
+    <meta name="twitter:image" content="https://www.compitel.co.uk/og-compitel.png">
     <link rel="icon" type="image/png" href="lib/Compitel Logo C (White Background).png">
     <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.compitel.co.uk/calendar-integration.html#service",
+        "name": "SystmOne and Outlook Calendar Integration",
+        "url": "https://www.compitel.co.uk/calendar-integration.html",
+        "description": "Synchronisation of SystmOne appointments and annual leave with Microsoft Outlook calendars for healthcare teams.",
+        "serviceType": "SystmOne and Outlook calendar integration",
+        "provider": {
+            "@type": "Organization",
+            "@id": "https://www.compitel.co.uk/#organization",
+            "name": "Compitel",
+            "url": "https://www.compitel.co.uk/"
+        },
+        "areaServed": {
+            "@type": "Country",
+            "name": "United Kingdom"
+        }
+    }
+    </script>
     <style>
         /* Hero section with video and text side by side */
         .hero-split {
@@ -300,9 +335,9 @@
 <body>
     <header>
         <div class="container">
-<a href="index.html"><img src="lib/Compitel Logo Full (White Background - Tight Crop).png" alt="Compitel Logo" class="logo"></a>            <nav>
+<a href="/"><img src="lib/Compitel Logo Full (White Background - Tight Crop).png" alt="Compitel Logo" class="logo"></a>            <nav>
                 <ul>
-                    <li><a href="index.html">Solutions</a></li>
+                    <li><a href="/#solutions">Solutions</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="contact.html">Contact</a></li>
                     <li><a href="training.html">Training</a></li>
@@ -316,7 +351,7 @@
         <section class="hero-split">
             <div class="hero-content">
                 <div class="video-container">
-                    <video width="100%" autoplay muted loop style="aspect-ratio: 16/9;">
+                <video width="100%" controls preload="none" playsinline style="aspect-ratio: 16/9;" aria-label="Outlook and SystmOne calendar integration overview">
                         <source src="lib/Calendar Integration Short Video.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
@@ -434,10 +469,30 @@
                 <p>Watch our comprehensive demonstration showing how to set up, configure, and use the Outlook/SystmOne calendar integration in your daily workflow.</p>
                 
                 <div class="demo-video">
-                    <video width="100%" autoplay muted loop style="aspect-ratio: 16/9;">
+                    <video width="100%" controls preload="none" playsinline style="aspect-ratio: 16/9;" aria-label="Outlook and SystmOne calendar integration demonstration">
                         <source src="lib/Calendar Integration Short Video.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
+                </div>
+            </div>
+        </section>
+        <section class="related-services" aria-labelledby="related-services-heading">
+            <div class="container">
+                <h2 id="related-services-heading">Explore related healthcare IT services</h2>
+                <p class="related-services-intro">Extend calendar automation with connected clinical systems and reporting.</p>
+                <div class="related-services-grid">
+                    <a class="related-service-card" href="ai-automation.html">
+                        <strong>Healthcare AI and automation</strong>
+                        <span>Discover practical automation for letters, auditing and task management.</span>
+                    </a>
+                    <a class="related-service-card" href="clinical-systems.html">
+                        <strong>SystmOne implementation and support</strong>
+                        <span>Plan, configure, integrate and optimise your clinical system.</span>
+                    </a>
+                    <a class="related-service-card" href="reporting-suite.html">
+                        <strong>Hospice reporting and analytics</strong>
+                        <span>Transform clinical data into useful operational insight.</span>
+                    </a>
                 </div>
             </div>
         </section>
@@ -446,6 +501,13 @@
     <footer>
         <div class="container">
             <p>&copy; 2026 Compitel. All rights reserved. | Specialist SystmOne solutions for UK healthcare. | info@compitel.co.uk</p>
+            <p>
+                <a href="lib/Docs/Privacy Notice.pdf">Privacy Notice</a> |
+                <a href="lib/Docs/Data protection policy for website.pdf">Data Protection Policy</a> |
+                <a href="lib/Docs/Data retention policy for website.pdf">Data Retention Policy</a> |
+                <a href="lib/Docs/COMPITEL GDPR compliance doc.pdf">GDPR Compliance</a> |
+                <a href="lib/Docs/National Data Opt-out.pdf">National Data Opt-Out</a>
+            </p>
         </div>
     </footer>
 
@@ -471,16 +533,6 @@
                     contactDropdown.classList.remove('active');
                 }
             });
-
-            // Simulate autoplay behavior for demo purposes
-            // In real implementation, this would be a proper video element with autoplay
-            const autoplayIndicator = document.querySelector('.autoplay-indicator');
-            if (autoplayIndicator) {
-                setTimeout(() => {
-                    autoplayIndicator.style.opacity = '0.7';
-                    autoplayIndicator.innerHTML = 'Playing...';
-                }, 1000);
-            }
 
             // Smooth scroll animations for feature cards
             const observerOptions = {
