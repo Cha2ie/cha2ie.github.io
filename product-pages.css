@@ -89,12 +89,6 @@
     background: #2E2E2E;
 }
 
-.product-note {
-    margin-top: 1rem;
-    font-size: 0.9rem;
-    color: rgba(46, 46, 46, 0.78);
-}
-
 .product-steps {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
