@@ -415,7 +415,9 @@ nav a:hover {
 .ai-robot-bar.middle { --bar-height: 4; }
 
 .ai-robot-antenna {
-    animation: antennaBlink 5s infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: aiRobotFlash 1.6s ease-in-out infinite;
 }
 
 .solution-card:hover .ai-robot-head,
@@ -464,20 +466,14 @@ nav a:hover {
     animation: aiRobotTalk 400ms ease-in-out 500ms 4;
 }
 
-.solution-card:hover .ai-robot-antenna,
-.solution-card.mobile-active .ai-robot-antenna {
-    animation: none;
+@keyframes aiRobotFlash {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(1.25); }
 }
 
 @keyframes aiRobotTalk {
     0%, 100% { transform: scaleY(1); }
     50% { transform: scaleY(var(--bar-height)); }
-}
-
-@keyframes antennaBlink {
-    0%, 88% { opacity: 1; }
-    90%, 94% { opacity: 0; }
-    96%, 100% { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
