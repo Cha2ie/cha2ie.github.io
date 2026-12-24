@@ -37,7 +37,9 @@ connect() {
   echo "set ssl:verify-certificate yes"
   echo "open --user \"$FTPS_USER\" --env-password \"ftp://$FTPS_HOST:${FTPS_PORT:-21}\""
   # "cls" fails, and so stops the run, if this is not the folder that holds the site.
-  echo "cd \"${remote:-/}\""
+  # The folder is relative to where the user starts after login. On IONOS that is
+  # not the top of the server, so "cd /" would leave the user's own web space.
+  echo "cd \".${remote:+/${remote#/}}\""
   echo "cls -1 index.html"
 }
 
@@ -57,7 +59,7 @@ describe_server() {
   lftp -f "$work/probe" > "$work/listing" 2>&1 || echo "The start folder could not be listed."
   echo "Entries in the start folder: $(grep -vcxE '\.{1,2}/?' "$work/listing" || true)"
   echo "Site files there: $(cd "$work/site" && ls -dp -- * | grep -xFf - "$work/listing" | paste -sd ' ' || true)"
-  { login; echo "find -d 6 ."; } > "$work/probe"
+  { login; echo "find -d 4 ."; } > "$work/probe"
   timeout 180 lftp -f "$work/probe" > "$work/listing" 2>/dev/null || echo "The search below is incomplete."
   echo "Folders with an index.html: $(grep -ci '/index\.html$' "$work/listing" || true), of which named after Compitel:"
   grep -i 'compitel.*/index\.html$' "$work/listing" | head -20 || true
@@ -86,6 +88,22 @@ if [ -n "$dry" ] && ! probe "$remote" "cls -1 index.html"; then
   fi
   echo "::warning::The site is not at ${remote:-/} for this user. Set IONOS_REMOTE_DIR to: $found"
   remote="${found%/}"
+fi
+
+# Catches an old copy of the site in a folder the domain does not use.
+if [ -n "$dry" ] && [ -n "${LIVE_URL:-}" ]; then
+  if ! curl -fsS --max-time 30 -o "$work/live" "$LIVE_URL/index.html"; then
+    echo "::warning::Could not fetch $LIVE_URL/index.html to compare it with this folder."
+  else
+    { connect; echo "get index.html -o \"$work/remote_index\""; } > "$work/probe"
+    lftp -f "$work/probe" > /dev/null
+    if cmp -s "$work/live" "$work/remote_index"; then
+      echo "This folder's index.html is identical to $LIVE_URL/index.html."
+    else
+      echo "::error::This folder's index.html differs from $LIVE_URL/index.html, so it may not be the live site's folder."
+      exit 1
+    fi
+  fi
 fi
 
 {
