@@ -89,6 +89,14 @@
     background: #2E2E2E;
 }
 
+.product-note {
+    margin-top: 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid #4DE0EB;
+    font-size: 0.95rem;
+    color: rgba(46, 46, 46, 0.85);
+}
+
 .product-steps {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
