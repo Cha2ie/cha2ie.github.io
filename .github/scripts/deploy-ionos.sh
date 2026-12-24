@@ -47,6 +47,22 @@ probe() {
   lftp -f "$work/probe" > /dev/null 2>&1
 }
 
+# Says what this user can see, to find out why the site is not there. The logs
+# are public, so other folders on the server are counted and not named.
+describe_server() {
+  login() { connect | sed '/^cd /,$d'; }
+  { login; echo "cd ."; echo "pwd"; } > "$work/probe"
+  echo "Start folder: $(lftp -f "$work/probe" 2>&1 | sed 's|^ftp://[^/]*||; s|^$|/|')"
+  { login; echo "cls -1 -a"; } > "$work/probe"
+  lftp -f "$work/probe" > "$work/listing" 2>&1 || echo "The start folder could not be listed."
+  echo "Entries in the start folder: $(grep -vcxE '\.{1,2}/?' "$work/listing" || true)"
+  echo "Site files there: $(cd "$work/site" && ls -dp -- * | grep -xFf - "$work/listing" | paste -sd ' ' || true)"
+  { login; echo "find -d 6 ."; } > "$work/probe"
+  timeout 180 lftp -f "$work/probe" > "$work/listing" 2>/dev/null || echo "The search below is incomplete."
+  echo "Folders with an index.html: $(grep -ci '/index\.html$' "$work/listing" || true), of which named after Compitel:"
+  grep -i 'compitel.*/index\.html$' "$work/listing" | head -20 || true
+}
+
 # An FTPS user sees paths relative to its own start folder, so the full path of
 # the site can be wrong for that user. A dry run looks for the site at each
 # shorter version of the path and says which value to use. It prints only parts
@@ -65,6 +81,7 @@ if [ -n "$dry" ] && ! probe "$remote" "cls -1 index.html"; then
   done
   if [ -z "$found" ]; then
     echo "::error::No index.html in ${remote:-/} or in any shorter version of that path."
+    describe_server
     exit 1
   fi
   echo "::warning::The site is not at ${remote:-/} for this user. Set IONOS_REMOTE_DIR to: $found"
