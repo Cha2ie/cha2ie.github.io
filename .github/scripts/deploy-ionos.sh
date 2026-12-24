@@ -41,6 +41,36 @@ connect() {
   echo "cls -1 index.html"
 }
 
+# Succeeds if folder $1 on the server passes command $2.
+probe() {
+  (remote="$1"; connect | sed '$d'; echo "$2") > "$work/probe"
+  lftp -f "$work/probe" > /dev/null 2>&1
+}
+
+# An FTPS user sees paths relative to its own start folder, so the full path of
+# the site can be wrong for that user. A dry run looks for the site at each
+# shorter version of the path and says which value to use. It prints only parts
+# of IONOS_REMOTE_DIR, because the logs of a public repository are public.
+if [ -n "$dry" ] && ! probe "$remote" "cls -1 index.html"; then
+  # Reports a failed login or connection as itself, not as a wrong folder.
+  (remote=""; connect | sed '$d') > "$work/probe"
+  lftp -f "$work/probe"
+  found=""
+  tail="$remote"
+  while [ -n "$tail" ]; do
+    tail="${tail#/}"
+    case "$tail" in */*) tail="/${tail#*/}" ;; *) tail="" ;; esac
+    if probe "$tail" "cls -1 index.html"; then found="${tail:-/}"; break; fi
+    if probe "$tail" "pwd"; then echo "Exists, but has no index.html: ${tail:-/}"; fi
+  done
+  if [ -z "$found" ]; then
+    echo "::error::No index.html in ${remote:-/} or in any shorter version of that path."
+    exit 1
+  fi
+  echo "::warning::The site is not at ${remote:-/} for this user. Set IONOS_REMOTE_DIR to: $found"
+  remote="${found%/}"
+fi
+
 {
   connect
   echo "mirror --reverse --verbose --overwrite --no-perms $dry \"$work/site\" ."
