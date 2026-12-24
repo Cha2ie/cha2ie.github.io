@@ -5,7 +5,8 @@
 #   from Menu > Hosting > FTPS in the IONOS account. IONOS Windows hosting
 #   takes FTPS, not SFTP.
 # Variables (same page, Variables tab):
-#   IONOS_REMOTE_DIR         folder the domain points at, e.g. / or /compitel
+#   IONOS_REMOTE_DIR         folder the domain points at, starting from the folder
+#                            the FTPS user opens, e.g. / or /compitel
 #   IONOS_DEPLOY_ENABLED     set to true to upload on every push to main
 #
 # Until IONOS_DEPLOY_ENABLED is true, nothing runs on a push. A manual run from
@@ -21,6 +22,10 @@ on:
         description: Only list what would change
         type: boolean
         default: true
+      folder:
+        description: Folder to use instead of IONOS_REMOTE_DIR (optional)
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -49,6 +54,7 @@ jobs:
           FTPS_HOST: ${{ secrets.IONOS_FTPS_HOST }}
           FTPS_USER: ${{ secrets.IONOS_FTPS_USER }}
           LFTP_PASSWORD: ${{ secrets.IONOS_FTPS_PASSWORD }}
-          REMOTE_DIR: ${{ vars.IONOS_REMOTE_DIR }}
+          REMOTE_DIR: ${{ inputs.folder || vars.IONOS_REMOTE_DIR }}
+          LIVE_URL: https://www.compitel.co.uk
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
         run: bash .github/scripts/deploy-ionos.sh
